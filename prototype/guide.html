@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>引导页 - 聊知MBTI对话测试</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * { font-family: -apple-system, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #F2F2F7; }
+    .slide { display: none; width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+    .slide.active { display: flex; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #C7C7CC; transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .dot.active { width: 26px; border-radius: 4px; background: #1C1C1E; }
+    .fade-up { animation: fadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    .fade-up-d1 { animation-delay: 0.1s; }
+    .fade-up-d2 { animation-delay: 0.2s; }
+    .fade-up-d3 { animation-delay: 0.3s; }
+    .glass-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px); border: 1px solid rgba(255,255,255,0.8); }
+    .step-num { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: white; background: #1C1C1E; }
+  </style>
+</head>
+<body>
+  <div class="w-[430px] h-[932px] mx-auto bg-[#F2F2F7] relative overflow-hidden">
+
+    <!-- Slide 1: 认识知聊 -->
+    <div class="slide active flex-col items-center justify-center px-10" id="s0">
+      <div class="fade-up flex flex-col items-center">
+        <div class="w-20 h-20 rounded-[22px] bg-[#1C1C1E] flex items-center justify-center text-white text-4xl font-bold shadow-lg shadow-black/10 mb-8">知</div>
+        <h1 class="text-4xl font-bold text-[#1C1C1E] tracking-tight mb-3">你好，我是<br><span class="text-[#1C1C1E]">聊知</span></h1>
+        <p class="text-[#8E8E93] text-lg leading-relaxed text-center max-w-xs">一个想了解你的 AI 伙伴<br>跟我聊聊天<br>我就能读懂你的性格</p>
+      </div>
+      <div class="absolute bottom-36 left-0 right-0 flex justify-center">
+        <div class="w-8 h-8 rounded-full border-2 border-[#C7C7CC] flex items-center justify-center text-[#C7C7CC] text-lg" style="animation: bounce 2s infinite;">↓</div>
+      </div>
+    </div>
+
+    <!-- Slide 2: 三步玩法 -->
+    <div class="slide flex-col items-center justify-center px-10" id="s1">
+      <div class="w-full max-w-sm">
+        <div class="fade-up text-center mb-10">
+          <h1 class="text-3xl font-bold text-[#1C1C1E] tracking-tight">只需三步</h1>
+          <p class="text-[#8E8E93] text-sm mt-2">像跟朋友聊天一样简单</p>
+        </div>
+        <div class="space-y-4">
+          <div class="fade-up fade-up-d1 glass-card rounded-[20px] p-5 flex items-center gap-4">
+            <div class="step-num shrink-0">1</div>
+            <div><p class="text-[#1C1C1E] font-semibold">开始对话</p><p class="text-[#8E8E93] text-sm mt-0.5">AI 发起场景话题，你自然回答</p></div>
+          </div>
+          <div class="fade-up fade-up-d2 glass-card rounded-[20px] p-5 flex items-center gap-4">
+            <div class="step-num shrink-0" style="background: #3A3A3C;">2</div>
+            <div><p class="text-[#1C1C1E] font-semibold">聊 8-12 轮</p><p class="text-[#8E8E93] text-sm mt-0.5">4-5 个生活场景，轻松随意聊</p></div>
+          </div>
+          <div class="fade-up fade-up-d3 glass-card rounded-[20px] p-5 flex items-center gap-4">
+            <div class="step-num shrink-0" style="background: #636366;">3</div>
+            <div><p class="text-[#1C1C1E] font-semibold">获得 MBTI 结果</p><p class="text-[#8E8E93] text-sm mt-0.5">AI 实时分析，生成你的人格报告</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Slide 3: 小贴士 + 开始 -->
+    <div class="slide flex-col items-center justify-center px-10" id="s2">
+      <div class="w-full max-w-sm">
+        <div class="fade-up text-center mb-8">
+          <h1 class="text-3xl font-bold text-[#1C1C1E] tracking-tight">两个小建议</h1>
+          <p class="text-[#8E8E93] text-sm mt-2">让结果更准确</p>
+        </div>
+        <div class="space-y-4 mb-12">
+          <div class="fade-up fade-up-d1 glass-card rounded-[20px] p-6 text-center">
+            <span class="text-3xl mb-3 block">✨</span>
+            <p class="text-[#1C1C1E] font-semibold">没有对错</p>
+            <p class="text-[#8E8E93] text-sm mt-1">真实回答就好，越真实越准</p>
+          </div>
+          <div class="fade-up fade-up-d2 glass-card rounded-[20px] p-6 text-center">
+            <span class="text-3xl mb-3 block">🎯</span>
+            <p class="text-[#1C1C1E] font-semibold">不用多想</p>
+            <p class="text-[#8E8E93] text-sm mt-1">第一反应最真实，别"演"给自己看</p>
+          </div>
+        </div>
+        <div class="fade-up fade-up-d3 text-center">
+          <button onclick="parent.postMessage('startChat','*')" class="bg-[#1C1C1E] text-white text-base font-semibold px-12 py-4 rounded-full shadow-lg hover:bg-[#2C2C2E] transition-all active:scale-95 duration-200">
+            开始对话
+          </button>
+          <p class="text-[#8E8E93] text-sm mt-4">"想知道你的性格隐藏什么秘密吗？免费测试，即将开始"</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dots -->
+    <div class="absolute bottom-20 left-0 right-0 flex items-center justify-center gap-2">
+      <div class="dot active" data-i="0"></div>
+      <div class="dot" data-i="1"></div>
+      <div class="dot" data-i="2"></div>
+    </div>
+
+    <!-- Top Skip -->
+    <button onclick="parent.postMessage('startChat','*')" class="absolute top-14 right-6 text-[#8E8E93] text-sm font-medium hover:text-[#1C1C1E] transition-colors">跳过</button>
+  </div>
+
+  <script>
+    let cur = 0;
+    const slides = [document.getElementById('s0'), document.getElementById('s1'), document.getElementById('s2')];
+    const dots = document.querySelectorAll('.dot');
+    function go(i) {
+      if (i < 0 || i > 2) return;
+      slides[cur].classList.remove('active');
+      dots[cur].classList.remove('active');
+      cur = i;
+      slides[cur].classList.add('active');
+      dots[cur].classList.add('active');
+    }
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('.dot')) {
+        go(parseInt(e.target.closest('.dot').dataset.i));
+      }
+    });
+    document.addEventListener('touchstart', (e) => { this.tx = e.touches[0].clientX; });
+    document.addEventListener('touchend', (e) => {
+      const dx = e.changedTouches[0].clientX - this.tx;
+      if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1));
+    });
+  </script>
+</body>
+</html>

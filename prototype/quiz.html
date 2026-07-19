@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>传统测试 - 聊知MBTI对话测试</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;padding:0;box-sizing:border-box}
+body{background:#F2F2F7}
+.progress-bar{height:4px;background:#E5E5EA;border-radius:2px;overflow:hidden}
+.progress-fill{height:100%;background:#1C1C1E;border-radius:2px;transition:width .4s cubic-bezier(.22,1,.36,1)}
+.option-btn{background:white;border:1.5px solid #E5E5EA;border-radius:16px;padding:16px 20px;text-align:left;transition:all .2s;width:100%}
+.option-btn:active{transform:scale(.97)}
+.option-btn.selected{border-color:#1C1C1E;background:#F8F8F8}
+.option-letter{width:28px;height:28px;border-radius:8px;background:#F2F2F7;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:#8E8E93;flex-shrink:0;transition:all .2s}
+.option-btn.selected .option-letter{background:#1C1C1E;color:white}
+.nav-btn{background:white;border:1px solid #E5E5EA;border-radius:14px;padding:12px 0;font-size:15px;font-weight:500;color:#1C1C1E;text-align:center;transition:all .2s;flex:1}
+.nav-btn:active{transform:scale(.97);background:#F2F2F7}
+.nav-btn.primary{background:#1C1C1E;color:white;border-color:#1C1C1E}
+.nav-btn.primary:active{background:#2C2C2E}
+.nav-btn:disabled{opacity:.3;pointer-events:none}
+.fade-in{animation:fadeIn .35s cubic-bezier(.22,1,.36,1) both}
+@keyframes fadeIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
+.result-card{background:white;border-radius:24px;padding:32px 24px;text-align:center}
+.result-type{width:100px;height:100px;border-radius:24px;background:#F2F2F7;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:36px;letter-spacing:2px;margin:0 auto 16px}
+</style>
+</head>
+<body>
+<div class="w-[430px] h-[932px] mx-auto bg-[#F2F2F7] flex flex-col relative">
+
+  <!-- Status Bar -->
+  <div class="h-12 bg-white flex items-center justify-between px-7 text-xs text-[#1C1C1E] font-semibold shrink-0">
+    <span>9:41</span>
+    <div class="flex items-center gap-1.5">
+      <svg class="w-[18px] h-[12px]" viewBox="0 0 18 12"><rect x="1" y="2" width="14" height="8" rx="1.5" stroke="currentColor" stroke-width="1" fill="none"/><path d="M16 4v4" stroke="currentColor" stroke-width="1.2"/></svg>
+      <svg class="w-3.5 h-3.5" viewBox="0 0 14 14"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="7" cy="7" r="5" stroke="currentColor" stroke-width="1" fill="none"/></svg>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <div class="h-[44px] bg-white flex items-center justify-center border-b border-[#F2F2F7] shrink-0">
+    <span class="text-[#1C1C1E] font-semibold text-[17px]">传统选项测试</span>
+  </div>
+
+  <!-- Quiz Area -->
+  <div id="quizArea" class="flex-1 flex flex-col">
+
+    <!-- Progress -->
+    <div id="progressSection" class="bg-white px-5 pt-4 pb-3 shrink-0">
+      <div class="flex items-center justify-between mb-2">
+        <span id="qNum" class="text-xs text-[#8E8E93] font-medium">第 1/40 题</span>
+        <span id="qProgress" class="text-xs text-[#C7C7CC]">0%</span>
+      </div>
+      <div class="progress-bar"><div id="progressFill" class="progress-fill" style="width:0%"></div></div>
+    </div>
+
+    <!-- Question -->
+    <div class="flex-1 overflow-y-auto px-5 pt-5 pb-4">
+      <div id="questionArea" class="fade-in">
+        <p id="qText" class="text-[#1C1C1E] text-xl font-bold leading-relaxed mb-6">当你空闲时，你更倾向于？</p>
+        <div class="space-y-3">
+          <button class="option-btn flex items-center gap-4" onclick="select(0)">
+            <div class="option-letter">A</div>
+            <span id="optA" class="text-[#1C1C1E] text-[15px] font-medium">一个人待着，看看书或做点自己的事</span>
+          </button>
+          <button class="option-btn flex items-center gap-4" onclick="select(1)">
+            <div class="option-letter">B</div>
+            <span id="optB" class="text-[#1C1C1E] text-[15px] font-medium">约朋友一起出去玩或参加活动</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Nav Buttons -->
+      <div id="navSection" class="flex gap-3 mt-8">
+        <button id="prevBtn" class="nav-btn" onclick="prevQ()">← 上一题</button>
+        <button id="nextBtn" class="nav-btn primary" onclick="nextQ()">下一题 →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Result Area (hidden by default) -->
+  <div id="resultArea" class="flex-1 overflow-y-auto px-5 pt-6 pb-4 hidden">
+    <div class="result-card fade-in">
+      <div class="result-type">INTJ</div>
+      <h2 class="text-[#1C1C1E] text-2xl font-black tracking-wider">INTJ</h2>
+      <p class="text-[#8E8E93] text-base mt-1">建筑师人格</p>
+      <div class="mt-6 space-y-2.5">
+        <div><div class="flex justify-between text-xs text-[#8E8E93] mb-1"><span>内向 I</span><span>外向 E · <span id="rE">32</span>%</span></div><div class="h-1.5 bg-[#F2F2F7] rounded-full overflow-hidden"><div class="h-full bg-[#1C1C1E] rounded-full" id="barEI" style="width:68%"></div></div></div>
+        <div><div class="flex justify-between text-xs text-[#8E8E93] mb-1"><span>直觉 N</span><span>实感 S · <span id="rS">42</span>%</span></div><div class="h-1.5 bg-[#F2F2F7] rounded-full overflow-hidden"><div class="h-full bg-[#1C1C1E] rounded-full" id="barSN" style="width:58%"></div></div></div>
+        <div><div class="flex justify-between text-xs text-[#8E8E93] mb-1"><span>理性 T</span><span>情感 F · <span id="rF">22</span>%</span></div><div class="h-1.5 bg-[#F2F2F7] rounded-full overflow-hidden"><div class="h-full bg-[#1C1C1E] rounded-full" id="barTF" style="width:78%"></div></div></div>
+        <div><div class="flex justify-between text-xs text-[#8E8E93] mb-1"><span>判断 J</span><span>感知 P · <span id="rP">35</span>%</span></div><div class="h-1.5 bg-[#F2F2F7] rounded-full overflow-hidden"><div class="h-full bg-[#1C1C1E] rounded-full" id="barJP" style="width:65%"></div></div></div>
+      </div>
+      <p class="text-[#8E8E93] text-sm mt-6 leading-relaxed">"富有想象力和战略性的思考者，一切皆有规划"</p>
+      <a href="result.html" target="_blank" class="block bg-[#1C1C1E] text-white font-semibold text-center py-3.5 rounded-full mt-6 hover:bg-[#2C2C2E] active:scale-[.97] transition-all">查看完整报告 →</a>
+      <button onclick="location.reload()" class="w-full text-[#8E8E93] text-sm mt-3 py-2 hover:text-[#1C1C1E] transition-colors">重新测试</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---- 100 MBTI Questions ----
+const ALL_QUESTIONS = [
+  // E/I (25 questions)
+  {q:"当你空闲时，你更倾向于？",a:"一个人待着，看看书或做点自己的事",b:"约朋友一起出去玩或参加活动",dim:"EI"},
+  {q:"周末你更喜欢怎么度过？",a:"在家休息或做自己喜欢的事",b:"出门参加社交活动或聚会",dim:"EI"},
+  {q:"在派对上你通常？",a:"安静地待在角落观察别人",b:"主动跟各种人聊天交流",dim:"EI"},
+  {q:"你更倾向于哪种沟通方式？",a:"一对一的深入交谈",b:"群体讨论和头脑风暴",dim:"EI"},
+  {q:"和别人一起工作会让你感到？",a:"消耗精力，需要独处充电",b:"充满能量，越聊越有劲",dim:"EI"},
+  {q:"你更愿意在哪种环境中工作？",a:"安静的独立空间",b:"热闹的开放式办公室",dim:"EI"},
+  {q:"和一群人相处一天后，你会？",a:"感到非常疲惫，需要独处恢复",b:"意犹未尽，想继续聊下去",dim:"EI"},
+  {q:"你更喜欢哪种度假方式？",a:"一个人或和伴侣去安静的地方",b:"和一帮朋友去热闹的地方",dim:"EI"},
+  {q:"打电话和发信息你更偏好？",a:"发信息，打电话让人不自在",b:"直接打电话，效率更高",dim:"EI"},
+  {q:"在社交场合遇到陌生人，你通常会？",a:"等对方先开口打招呼",b:"主动微笑并自我介绍",dim:"EI"},
+  {q:"你觉得自己更偏向？",a:"有些内向，不太擅长社交",b:"比较外向，容易跟人熟络",dim:"EI"},
+  {q:"参加集体活动时你通常？",a:"安静的参与者，不太主动发言",b:"活跃的组织者，积极参与互动",dim:"EI"},
+  {q:"你更享受哪种类型的对话？",a:"有深度的私人交谈",b:"轻松随意的群体聊天",dim:"EI"},
+  {q:"你认识新朋友的速度？",a:"比较慢，需要时间熟悉",b:"很快，能迅速和陌生人熟络",dim:"EI"},
+  {q:"休息日你更可能？",a:"在家看书看电影打游戏",b:"出门逛街约朋友喝咖啡",dim:"EI"},
+  {q:"在工作/学习中你更喜欢？",a:"独立完成任务",b:"团队合作共同完成",dim:"EI"},
+  {q:"你对聚会（Party）的看法？",a:"偶尔去可以，但多了会很累",b:"很喜欢，越多越好",dim:"EI"},
+  {q:"在群体中你通常扮演什么角色？",a:"倾听者多于发言者",b:"发言者多于倾听者",dim:"EI"},
+  {q:"你更愿意把精力放在？",a:"少数几个亲密关系上",b:"广泛的社交圈子上",dim:"EI"},
+  {q:"你的朋友圈是？",a:"很小但很精，都是深度连接",b:"很大很多元，各种类型的朋友",dim:"EI"},
+  {q:"当你需要思考重要问题时，你更倾向于？",a:"一个人安静地思考",b:"跟别人讨论来理清思路",dim:"EI"},
+  {q:"你更喜欢哪种课堂/培训形式？",a:"听讲做笔记",b:"小组讨论和互动",dim:"EI"},
+  {q:"你的社交能量更接近？",a:"像充电电池，用完需要充",b:"像太阳能板，越照越亮",dim:"EI"},
+  {q:"在咖啡厅你更可能？",a:"一个人戴着耳机做自己的事",b:"跟朋友聊天说笑",dim:"EI"},
+  {q:"你对"认识新朋友"这件事的态度？",a:"顺其自然，不太主动拓展",b:"很享受，总是乐于认识新人",dim:"EI"},
+
+  // S/N (25 questions)
+  {q:"你更容易注意到？",a:"眼前具体存在的事物和细节",b:"事物背后可能的意义和关联",dim:"SN"},
+  {q:"你更喜欢看哪种类型的电影？",a:"基于真实故事改编的剧情片",b:"充满想象力的科幻或奇幻片",dim:"SN"},
+  {q:"在讨论中你更关注？",a:"事实和具体数据",b:"概念和理论可能性",dim:"SN"},
+  {q:"你更擅长？",a:"把一件事情具体执行落地",b:"提出新的想法和创意",dim:"SN"},
+  {q:"你更喜欢哪种旅游方式？",a:"详细规划好每天去哪里住哪里",b:"大体定个方向，到了再随机应变",dim:"SN"},
+  {q:"你更倾向于相信？",a:"自己亲眼看到、亲身经历的事",b:"直觉告诉你的事情",dim:"SN"},
+  {q:"你觉得自己更偏向？",a:"脚踏实地的现实主义者",b:"天马行空的理想主义者",dim:"SN"},
+  {q:"你更喜欢被描述为？",a:"务实可靠",b:"富有想象力",dim:"SN"},
+  {q:"阅读时你更喜欢？",a:"纪实类的文章或传记",b:"富有想象力的文学作品",dim:"SN"},
+  {q:"你做决定时更依赖？",a:"过去的经验和事实",b:"直觉和预感",dim:"SN"},
+  {q:"你更愿意尝试？",a:"自己熟悉的、有把握的事",b:"全新的、没做过的事",dim:"SN"},
+  {q:"你更喜欢烹饪时？",a:"严格按照食谱来做",b:"凭感觉加料自由发挥",dim:"SN"},
+  {q:"你对细节的态度？",a:"很注意细节，觉得细节很重要",b:"更关注整体，不太纠结细节",dim:"SN"},
+  {q:"你更愿意跟哪种人共事？",a:"经验丰富、踏实的实干家",b:"创意十足、有远见的梦想家",dim:"SN"},
+  {q:"你更喜欢哪种娱乐方式？",a:"做一些具体的事（手工、烹饪）",b:"看一些富有想象力的内容",dim:"SN"},
+  {q:"在解决问题时你更依赖？",a:"已经被验证有效的方法",b:"创新的、未经尝试的方案",dim:"SN"},
+  {q:"你更喜欢哪种描述？",a:"所见即所得",b:"眼见不一定为实",dim:"SN"},
+  {q:"你对气候变化这类话题的看法？",a:"关注具体数据和实际影响",b:"关注未来的可能性和全局影响",dim:"SN"},
+  {q:"你更擅长记住？",a:"发生过的事实和事件细节",b:"事件带给你的感受和启发",dim:"SN"},
+  {q:"学习新东西时你更喜欢？",a:"分步骤、按教程一步步来",b:"先了解整体概念，再自己摸索",dim:"SN"},
+  {q:"你更常被描述为？",a:"注重实际的现实派",b:"充满想象力的理想派",dim:"SN"},
+  {q:"你下班/放学后更可能？",a:"处理具体的家务或事务",b:"想一些有的没的、天马行空",dim:"SN"},
+  {q:"对你来说"真实"意味着？",a:"能被看到听到摸到的",b:"感受到的相信的",dim:"SN"},
+  {q:"你更常被哪种事物打动？",a:"具体而微小的善意举动",b:"宏大而深刻的思想理念",dim:"SN"},
+  {q:"你更喜欢聊什么样的话题？",a:"正在发生的、实际的日常事",b:"未来可能的、抽象的想象话题",dim:"SN"},
+
+  // T/F (25 questions)
+  {q:"你做重大决定时更依赖？",a:"逻辑分析和客观事实",b:"内心的感受和价值观",dim:"TF"},
+  {q:"朋友遇到困难找你倾诉时，你通常会？",a:"先分析问题帮他找到解决方案",b:"首先表达理解和支持他的感受",dim:"TF"},
+  {q:"你更在意自己的决策？",a:"是否正确合理",b:"是否符合自己的内心",dim:"TF"},
+  {q:"你更常被描述为？",a:"理性冷静",b:"重情重义",dim:"TF"},
+  {q:"当别人跟你意见不同时，你更倾向于？",a:"用逻辑和证据说服对方",b:"尊重对方的感受和立场",dim:"TF"},
+  {q:"你更看重？",a:"公平公正",b:"和谐体谅",dim:"TF"},
+  {q:"购物时你做决定更依赖？",a:"商品的参数和性价比分析",b:"自己的喜好和眼缘",dim:"TF"},
+  {q:"你更愿意接受哪种评价？",a:"你分析问题很透彻",b:"你很善于照顾别人的感受",dim:"TF"},
+  {q:"在团队讨论中你更关注？",a:"方案本身是否合理可行",b:"大家的意见是否达成一致",dim:"TF"},
+  {q:"你更倾向于认为？",a:"规则就是规则，应该遵守",b:"规则是死的，人是活的",dim:"TF"},
+  {q:"批评别人时你通常？",a:"直接指出问题，不太顾虑感受",b:"先说优点再说不足，注意方式",dim:"TF"},
+  {q:"你更在意一件事？",a:"对不对（是否符合逻辑）",b:"好不好（是否让人舒服）",dim:"TF"},
+  {q:"你希望别人在做重要决定时？",a:"理性分析所有利弊后再决定",b:"听从内心的声音再做决定",dim:"TF"},
+  {q:"你更擅长？",a:"发现别人论点中的逻辑漏洞",b:"察觉别人没有说出来的情绪",dim:"TF"},
+  {q:"你更倾向于被哪种人领导？",a:"能力很强但不太通人情的",b:"很有人情味但能力一般的",dim:"TF"},
+  {q:"你的朋友更常因为什么而找你？",a:"请你帮忙分析问题给建议",b:"请你提供情感支持或安慰",dim:"TF"},
+  {q:"面对一个争议性话题，你更看重？",a:"事实真相和逻辑是否自洽",b:"各方的感受和立场的合理性",dim:"TF"},
+  {q:"你更喜欢哪种类型的对话？",a:"辩论式的、逻辑交锋的",b:"分享式的、情感共鸣的",dim:"TF"},
+  {q:"你认为"正确"的决策应该是？",a:"基于客观数据和逻辑推理的",b:"基于个人价值观和感受的",dim:"TF"},
+  {q:"在工作中你更希望？",a:"任务明确、标准清晰、结果导向",b:"氛围融洽、人际关系和谐",dim:"TF"},
+  {q:"你觉得同情心和原则哪个更重要？",a:"原则，没有原则就没有底线",b:"同情心，没有同情心就太冷漠",dim:"TF"},
+  {q:"你更欣赏哪种品质？",a:"客观公正",b:"善解人意",dim:"TF"},
+  {q:"别人评价你时更可能用？",a:"头脑清晰、逻辑性强",b:"心地善良、善解人意",dim:"TF"},
+  {q:"你如何看待争论？",a:"是理清问题的重要方式",b:"尽量避免，容易伤感情",dim:"TF"},
+  {q:"你更愿意跟哪种人做朋友？",a:"能跟你理性讨论问题的人",b:"能跟你分享内心感受的人",dim:"TF"},
+
+  // J/P (25 questions)
+  {q:"你更喜欢哪种生活方式？",a:"有计划有条理，按计划执行",b:"随性自由，想到什么做什么",dim:"JP"},
+  {q:"你的房间/工作桌面通常是？",a:"整洁有序，每样东西都有固定位置",b:"随性风格，虽然乱但自己找得到",dim:"JP"},
+  {q:"你更倾向于？",a:"提前规划好一周的安排",b:"当天再决定当天做什么",dim:"JP"},
+  {q:"做项目时你更喜欢？",a:"先制定详细的计划再执行",b:"边做边调整方向",dim:"JP"},
+  {q:"你对待时间的态度？",a:"很守时，习惯提前到达",b:"差不多就好，不差那几分钟",dim:"JP"},
+  {q:"你更喜欢哪种旅行方式？",a:"提前订好酒店和行程",b:"到了当地再随性决定",dim:"JP"},
+  {q:"你更常被描述为？",a:"有条理、有规划",b:"随性洒脱、灵活应变",dim:"JP"},
+  {q:"你更习惯于？",a:"把事情一件一件按顺序完成",b:"同时做几件事，随时切换",dim:"JP"},
+  {q:"你如何看待计划这件事？",a:"有计划让我安心",b:"计划赶不上变化，差不多就行",dim:"JP"},
+  {q:"你更倾向于？",a:"早做决定，不拖泥带水",b:"保持开放，不急着下结论",dim:"JP"},
+  {q:"你的衣柜整理风格？",a:"分类明确，叠放整齐",b:"大致分类就行，能找到衣服就好",dim:"JP"},
+  {q:"你更喜欢哪种截止日期？",a:"明确的、固定的截止日期",b:"有弹性的、大致的时间范围",dim:"JP"},
+  {q:"完成任务时你倾向于？",a:"提前完成，不想拖到最后一刻",b:"在截止日期前完成就行",dim:"JP"},
+  {q:"你更适应哪种工作节奏？",a:"规律稳定，每天差不多的节奏",b:"有变化，每天不一样更有趣",dim:"JP"},
+  {q:"你觉得自己更偏向？",a:"喜欢有始有终的完成者",b:"喜欢尝试新可能的开启者",dim:"JP"},
+  {q:"你觉得你的生活状态更像？",a:"在轨道上稳定运行",b:"在路上随心探索",dim:"JP"},
+  {q:"你更讨厌哪种感觉？",a:"事情没有按计划进行的失控感",b:"被固定计划束缚的无趣感",dim:"JP"},
+  {q:"你更喜欢哪种周末计划？",a:"提前安排好做什么吃什么",b:"睡到自然醒再看心情决定",dim:"JP"},
+  {q:"你如何管理自己的物品？",a:"有固定的摆放位置，用完归位",b:"随手放，经常找不到但无所谓",dim:"JP"},
+  {q:"你更倾向于哪种决策风格？",a:"收集足够信息后尽快决定",b:"多看几种可能性，不急着定",dim:"JP"},
+  {q:"你的做事风格更接近？",a:"按部就班、稳扎稳打",b:"跳跃式思维、灵活多变",dim:"JP"},
+  {q:"你更在意？",a:"把事情做完（完成比完美重要）",b:"把事情做好（完美比完成重要）",dim:"JP"},
+  {q:"你的书桌/工作区通常？",a:"只有正在处理的东西，干净整洁",b:"堆着各种东西，但我都找得到",dim:"JP"},
+  {q:"你喜欢惊喜吗？",a:"不太喜欢，更喜欢提前知道安排",b:"很喜欢，惊喜让生活有趣",dim:"JP"},
+  {q:"你更倾向于过哪种生活？",a:"稳定可预测的生活",b:"自由充满变化的生活",dim:"JP"},
+];
+
+// ---- Quiz Logic ----
+let questions = [];
+let answers = [];
+let current = 0;
+let selected = [];
+
+function shuffle(arr){for(let i=arr.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
+
+function init(){
+  questions = shuffle([...ALL_QUESTIONS]).slice(0,40);
+  answers = questions.map(()=>-1);
+  selected = questions.map(()=>-1);
+  current = 0;
+  render();
+}
+
+function render(){
+  const q = questions[current];
+  document.getElementById('qNum').textContent = `第 ${current+1}/40 题`;
+  document.getElementById('qProgress').textContent = `${Math.round((current)/40*100)}%`;
+  document.getElementById('progressFill').style.width = `${(current)/40*100}%`;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('optA').textContent = q.a;
+  document.getElementById('optB').textContent = q.b;
+
+  // Update selected state
+  document.querySelectorAll('.option-btn').forEach((btn,i)=>{
+    btn.classList.toggle('selected', selected[current] === i);
+  });
+
+  // Update nav buttons
+  document.getElementById('prevBtn').disabled = current === 0;
+  const nextBtn = document.getElementById('nextBtn');
+  if(current === 39){
+    const done = selected.every(s=>s>=0);
+    nextBtn.textContent = done ? '查看结果 ✓' : '下一题 →';
+    nextBtn.className = done ? 'nav-btn primary' : 'nav-btn';
+  } else {
+    nextBtn.textContent = '下一题 →';
+    nextBtn.className = 'nav-btn primary';
+  }
+
+  // Re-trigger animation
+  const area = document.getElementById('questionArea');
+  area.style.animation = 'none';
+  area.offsetHeight;
+  area.style.animation = '';
+}
+
+function select(i){
+  selected[current] = i;
+  document.querySelectorAll('.option-btn').forEach((btn,j)=>{
+    btn.classList.toggle('selected', j===i);
+  });
+  // If last question and all answered, enable the button
+  if(current === 39 && selected.every(s=>s>=0)){
+    const btn = document.getElementById('nextBtn');
+    btn.textContent = '查看结果 ✓';
+    btn.className = 'nav-btn primary';
+  }
+}
+
+function nextQ(){
+  if(current === 39){
+    if(selected.every(s=>s>=0)) showResult();
+    return;
+  }
+  if(current < 39){ current++; render(); }
+}
+
+function prevQ(){
+  if(current > 0){ current--; render(); }
+}
+
+function showResult(){
+  // Calculate scores
+  let e=0,i=0, s=0,n=0, t=0,f=0, j=0,p=0;
+  questions.forEach((q,idx)=>{
+    const dim = q.dim;
+    const ans = selected[idx]; // 0=A, 1=B
+    if(dim==='EI'){ if(ans===0) i++; else e++; }
+    else if(dim==='SN'){ if(ans===0) s++; else n++; }
+    else if(dim==='TF'){ if(ans===0) t++; else f++; }
+    else if(dim==='JP'){ if(ans===0) j++; else p++; }
+  });
+
+  const totalEI = e+i, totalSN = s+n, totalTF = t+f, totalJP = j+p;
+  const pE = Math.round(e/totalEI*100), pI = Math.round(i/totalEI*100);
+  const pS = Math.round(s/totalSN*100), pN = Math.round(n/totalSN*100);
+  const pT = Math.round(t/totalTF*100), pF = Math.round(f/totalTF*100);
+  const pJ = Math.round(j/totalJP*100), pP = Math.round(p/totalJP*100);
+
+  const type = (e>=i?'E':'I')+(n>=s?'N':'S')+(t>=f?'T':'F')+(j>=p?'J':'P');
+
+  const names = {
+    INTJ:'建筑师', INTP:'逻辑学家', ENTJ:'指挥官', ENTP:'辩论家',
+    INFJ:'提倡者', INFP:'调停者', ENFJ:'主人公', ENFP:'竞选者',
+    ISTJ:'物流师', ISFJ:'守卫者', ESTJ:'总经理', ESFJ:'执政官',
+    ISTP:'鉴赏家', ISFP:'探险家', ESTP:'企业家', ESFP:'表演者'
+  };
+  const descs = {
+    INTJ:'"富有想象力和战略性的思考者，一切皆有规划"',
+    INTP:'"具有创造力的逻辑学家，对知识有着永不满足的渴望"',
+    ENTJ:'"大胆、果断的大将之人，善于将想法变为现实"',
+    ENTP:'"聪明好奇的思想者，享受思维的碰撞和挑战"',
+    INFJ:'"安静而神秘，致力于世界变得更美好的倡导者"',
+    INFP:'"诗意而善良的理想主义者，总是热心于重要的事业"',
+    ENFJ:'"富有魅力和鼓舞人心的领导者，有着感染他人的热情"',
+    ENFP:'"热情洋溢、富有创造力的社交探索者"',
+    ISTJ:'"正直务实的检查者，值得信赖的守护者"',
+    ISFJ:'"温暖细心的守护者，随时准备保护所爱之人"',
+    ESTJ:'"卓越的管理者，将秩序和效率带入世界"',
+    ESFJ:'"极富同理心的社交者，乐于助人是他们的天性"',
+    ISTP:'"大胆而实际的探险家，擅长使用各种工具"',
+    ISFP:'"灵活可爱的审美家，用行动而非言语表达情感"',
+    ESTP:'"精力充沛的实干家，活在当下的行动派"',
+    ESFP:'"自发的娱乐者，让每一刻都充满乐趣"'
+  };
+
+  // Update result UI
+  document.getElementById('quizArea').classList.add('hidden');
+  document.getElementById('resultArea').classList.remove('hidden');
+  document.getElementById('resultArea').querySelector('.result-type').textContent = type;
+  document.getElementById('resultArea').querySelector('h2').textContent = type;
+  document.getElementById('resultArea').querySelector('.text-base').textContent = (names[type]||'未知')+'人格';
+  document.getElementById('resultArea').querySelector('.text-sm.mt-6').textContent = descs[type]||'';
+
+  document.getElementById('rE').textContent = pE;
+  document.getElementById('barEI').style.width = (e/(e+i)*100)+'%';
+  document.getElementById('rS').textContent = pS;
+  document.getElementById('barSN').style.width = (s/(s+n)*100)+'%';
+  document.getElementById('rF').textContent = pF;
+  document.getElementById('barTF').style.width = (t/(t+f)*100)+'%';
+  document.getElementById('rP').textContent = pP;
+  document.getElementById('barJP').style.width = (j/(j+p)*100)+'%';
+}
+
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>聊知 · 原型展示</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+*{font-family:'Inter',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;padding:0;box-sizing:border-box}
+body{background:#000}
+.frame{width:290px;height:630px;background:#1C1C1E;border-radius:44px;padding:10px;box-shadow:0 0 0 2px #3A3A3C,0 0 0 4px #1C1C1E,0 24px 80px rgba(0,0,0,0.8);position:relative;flex-shrink:0}
+.frame iframe{width:100%;height:100%;border:none;border-radius:34px;background:white;display:block}
+.dynamic-island{width:100px;height:26px;background:#0F0F0F;border-radius:13px;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:10}
+.frame-label{text-align:center;margin-top:10px;color:rgba(255,255,255,0.35);font-size:11px;font-weight:500;letter-spacing:.3px;white-space:nowrap}
+.section-tag{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);border-radius:20px;padding:3px 12px;color:rgba(255,255,255,0.3);font-size:11px;margin-bottom:14px}
+.scroll-x{overflow-x:auto;-webkit-overflow-scrolling:touch;scroll-behavior:smooth}
+.scroll-x::-webkit-scrollbar{height:4px}
+.scroll-x::-webkit-scrollbar-track{background:rgba(255,255,255,0.03);border-radius:2px}
+.scroll-x::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+nav a{color:rgba(255,255,255,0.35);font-size:13px;font-weight:500;transition:color .2s;text-decoration:none}
+nav a:hover{color:rgba(255,255,255,0.7)}
+.grad-text{background:linear-gradient(135deg,#fff,#aaa);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+</style>
+</head>
+<body>
+  <!-- Nav -->
+  <nav class="fixed top-0 left-0 right-0 z-50 bg-black/80 backdrop-blur-xl border-b border-white/5 h-14 flex items-center justify-between px-6">
+    <div class="flex items-center gap-2.5"><div class="w-7 h-7 rounded-[7px] bg-white flex items-center justify-center text-black text-xs font-bold">知</div><span class="text-white text-sm font-semibold">聊知MBTI对话测试</span><span class="text-white/20 text-xs ml-1">Prototype</span></div>
+    <div class="flex items-center gap-5">
+      <a href="#guide">引导</a><a href="#hall">首页</a><a href="#chat">对话</a><a href="#quiz">测试</a><a href="#result">结果</a><a href="#detail">报告</a><a href="#report">历史</a><a href="#mine">我的</a>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="pt-28 pb-12 text-center px-6">
+    <div class="inline-block bg-white/5 rounded-full px-3 py-1 text-white/20 text-xs mb-5 border border-white/5">📱 微信小程序 · 高保真原型</div>
+    <h1 class="text-5xl md:text-7xl font-black text-white mb-3 tracking-tight grad-text">知聊<span class="text-3xl md:text-4xl font-light text-white/30">MBTI对话测试</span></h1>
+    <p class="text-white/20 text-base max-w-xs mx-auto">AI 对话式 MBTI 人格测试小程序</p>
+  </section>
+
+  <!-- Showcase -->
+  <div class="max-w-full px-6 pb-32">
+    <div class="scroll-x">
+      <div class="flex gap-8 pb-4" style="min-width:max-content">
+
+        <div class="flex flex-col items-center" id="guide">
+          <div class="section-tag">引导 · 首次打开</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="guide.html" loading="lazy"></iframe></div>
+          <div class="frame-label">3 页滑动引导流程</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="hall">
+          <div class="section-tag">首页 Tab</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="hall.html" loading="lazy"></iframe></div>
+          <div class="frame-label">对话入口 + 场景预览 + Tab 栏</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="chat">
+          <div class="section-tag">对话界面 · 核心</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="chat.html" loading="lazy"></iframe></div>
+          <div class="frame-label">AI 场景对话 + 打字机动效</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="quiz">
+          <div class="section-tag">传统选项测试 · 新增</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="quiz.html" loading="lazy"></iframe></div>
+          <div class="frame-label">100 题随机 40 · 强制二选一 · 计分</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="result">
+          <div class="section-tag">结果页 · 传播核心</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="result.html" loading="lazy"></iframe></div>
+          <div class="frame-label">MBTI 全屏结果 · 四维分析</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="detail">
+          <div class="section-tag">详细报告 · 广告解锁</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="detail.html" loading="lazy"></iframe></div>
+          <div class="frame-label">完整报告 · 全屏广告遮罩</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="report">
+          <div class="section-tag">报告 Tab</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="report.html" loading="lazy"></iframe></div>
+          <div class="frame-label">历史结果列表 · 空状态</div>
+        </div>
+
+        <div class="flex flex-col items-center" id="mine">
+          <div class="section-tag">我的 Tab</div>
+          <div class="frame"><div class="dynamic-island"></div><iframe src="mine.html" loading="lazy"></iframe></div>
+          <div class="frame-label">个人中心 · 统计数据</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="pb-10 text-center"><div class="max-w-xs mx-auto"><div class="h-px bg-gradient-to-r from-transparent via-white/5 to-transparent mb-6"></div><p class="text-white/10 text-xs">聊知 · 原型设计 v2.0 · 2026</p></div></footer>
+
+  <script>
+    document.querySelectorAll('nav a').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'center'})})});
+  </script>
+</body>
+</html>

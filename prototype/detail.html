@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>详细报告 - 聊知MBTI对话测试</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+*{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;margin:0;padding:0;box-sizing:border-box}
+body{background:#F2F2F7}
+
+/* Content with blur */
+.blur-content{filter:blur(12px);-webkit-filter:blur(12px);pointer-events:none;user-select:none}
+
+/* Bottom Sheet */
+.bottom-sheet{
+  position:absolute;
+  bottom:0;
+  left:0;right:0;
+  background:rgba(255,255,255,0.92);
+  backdrop-filter:blur(40px);
+  -webkit-backdrop-filter:blur(40px);
+  border-radius:28px 28px 0 0;
+  padding:20px 28px 48px;
+  min-height:380px;
+  box-shadow:0 -4px 40px rgba(0,0,0,0.08);
+  z-index:100;
+  animation:sheetUp .5s cubic-bezier(.22,1,.36,1) both;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+}
+@keyframes sheetUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.sheet-handle{width:36px;height:5px;background:#E5E5EA;border-radius:3px;margin:0 auto 16px}
+.lock-icon-wrap{width:48px;height:48px;border-radius:14px;background:#F2F2F7;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.btn-ad{background:#1C1C1E;color:white;border-radius:22px;padding:14px 0;font-size:15px;font-weight:600;text-align:center;transition:all .2s;width:100%}
+.btn-ad:active{transform:scale(.97);background:#2C2C2E}
+.btn-skip{color:#C7C7CC;font-size:13px;text-align:center;transition:color .2s}
+.btn-skip:hover{color:#8E8E93}
+.section-card{background:white;border-radius:20px;padding:20px;border:1px solid #F2F2F7;margin-bottom:16px}
+</style>
+</head>
+<body>
+<div class="w-[430px] h-[932px] mx-auto bg-white relative flex flex-col overflow-hidden">
+
+  <!-- All Blurred: Header + Content -->
+  <div class="blur-content flex-1 flex flex-col overflow-hidden">
+    <!-- Header -->
+    <div class="bg-white px-5 pt-12 pb-5 border-b border-[#F2F2F7]">
+      <div class="flex items-center justify-between mb-4">
+        <button class="w-8 h-8 rounded-full bg-[#F2F2F7] flex items-center justify-center text-[#1C1C1E]">
+          <svg class="w-[18px] h-[18px]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+        </button>
+        <span class="text-[#8E8E93] text-sm font-medium">详细报告</span>
+        <div class="w-8"></div>
+      </div>
+      <div class="text-center">
+        <div class="inline-block bg-[#F2F2F7] rounded-[10px] px-4 py-1.5 mb-2">
+          <span class="text-[#1C1C1E] font-black text-xl tracking-wider">INTJ</span>
+        </div>
+        <p class="text-[#8E8E93] text-sm">建筑师人格 · 完整分析报告</p>
+      </div>
+    </div>
+
+    <!-- Content -->
+    <div class="flex-1 overflow-y-auto px-5 pt-5 pb-40">
+    <div class="section-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-[10px] bg-[#F2F2F7] flex items-center justify-center text-sm">🧠</div>
+        <h3 class="text-[#1C1C1E] font-bold text-[17px]">性格深度解析</h3>
+      </div>
+      <p class="text-[#8E8E93] text-sm leading-relaxed">INTJ 型人格（建筑师）是极具战略眼光的理性思考者。你习惯用逻辑框架分析问题，对复杂系统有天生的理解力。在对话中你表现出明确的规划倾向和独立决策能力，偏好结构化思维而非随性发挥。你对效率和深度有追求，不喜欢重复和表面化的社交互动。</p>
+    </div>
+    <div class="section-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-[10px] bg-[#F2F2F7] flex items-center justify-center text-sm">❤️</div>
+        <h3 class="text-[#1C1C1E] font-bold text-[17px]">人际关系</h3>
+      </div>
+      <p class="text-[#8E8E93] text-sm leading-relaxed">你倾向于小范围的深度社交，而非广泛的浅层社交。在亲密关系中，你重视智识共鸣和思想碰撞，对表面的社交礼仪不太在意。你更愿意花时间与能进行有深度对话的人相处，而不是参与无意义的社交场合。</p>
+    </div>
+    <div class="section-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-[10px] bg-[#F2F2F7] flex items-center justify-center text-sm">💼</div>
+        <h3 class="text-[#1C1C1E] font-bold text-[17px]">职业发展</h3>
+      </div>
+      <p class="text-[#8E8E93] text-sm leading-relaxed">适合需要战略思考和独立决策的工作环境。推荐方向：战略咨询、技术架构、科研分析、产品策略。你在需要系统思考和长期规划的角色中能发挥最大优势，而非需要频繁社交或快速切换任务的工作。</p>
+    </div>
+    <div class="section-card">
+      <div class="flex items-center gap-3 mb-3">
+        <div class="w-9 h-9 rounded-[10px] bg-[#F2F2F7] flex items-center justify-center text-sm">🤖</div>
+        <h3 class="text-[#1C1C1E] font-bold text-[17px]">AI 对话点评</h3>
+      </div>
+      <p class="text-[#8E8E93] text-sm leading-relaxed">在四个场景对话中，你的回答模式呈现出高度一致性：快速理解问题本质，给出结构化回答，很少使用模糊语言。当被问到露营安排时，你首先关注的是计划和准备而非社交体验，这是典型的 J（判断）型特质。面对道德困境时你更倾向于逻辑分析而非情感考量，体现了 T（理性）倾向。</p>
+    </div>
+    <p class="text-[#C7C7CC] text-xs text-center mt-6">AI 测试结果仅供参考</p>
+  </div>
+</div>
+
+  <!-- Bottom Sheet: Ad Unlock -->
+  <div class="bottom-sheet">
+    <div class="sheet-handle"></div>
+
+    <div class="flex flex-col items-center pt-4 pb-2">
+      <div class="lock-icon-wrap mb-4">🔒</div>
+      <h3 class="text-[#1C1C1E] font-bold text-[20px] mb-2">完整报告已锁定</h3>
+      <p class="text-[#8E8E93] text-[15px] text-center">只需15秒，看看你的内心隐藏着什么</p>
+    </div>
+
+    <div class="mt-8 space-y-4">
+      <button onclick="this.textContent='广告播放中...';setTimeout(()=>{this.textContent='✅ 已解锁';this.style.background='#34C759'},3000)" class="btn-ad">
+        看广告解锁
+      </button>
+      <button class="btn-skip block w-full">以后再说</button>
+    </div>
+  </div>
+</div>
+</body>
+</html>

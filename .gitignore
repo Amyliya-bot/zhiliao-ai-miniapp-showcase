@@ -1,0 +1,27 @@
+# AI 编程工具配置与缓存
+.claude/
+
+# 微信开发者工具本地配置
+project.private.config.json
+miniprogram/project.private.config.json
+
+# 环境变量、密钥与本地凭据
+.env
+.env.*
+!.env.example
+*.local
+*.secret
+cookies/
+logs/
+
+# 依赖
+node_modules/
+
+# 构建输出
+dist/
+build/
+
+# 临时文件
+test_*
+patch_*
+demo_*
